@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assessment Magang SMK 2026 — Dikdasmen PP Muhammadiyah</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Crimson+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F0F4F1;--card:#FFF;--g:#439D0F;--gl:#e8f5e0;--gd:#2d6e08;--p:#A34CF7;--pl:#f3e8ff;--b:#2563eb;--bl:#dbeafe;--o:#ea580c;--ol:#fff7ed;--r:#dc2626;--rl:#fef2f2;--ac:#1a1a2e;--tx:#2c2c2c;--tl:#6b7280;--bd:#e2e8f0;--sh:0 4px 24px rgba(0,0,0,.06);--shL:0 12px 48px rgba(0,0,0,.1);--rd:16px;--rs:10px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.6}
+/* LOGIN */
+.login-scr{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--gd),var(--g),#5ab82a);padding:24px}
+.login-card{background:var(--card);border-radius:var(--rd);padding:40px 36px;max-width:420px;width:100%;box-shadow:var(--shL);text-align:center}
+.login-card h2{font-size:20px;font-weight:800;color:var(--ac);margin-bottom:4px}
+.login-card p{font-size:13px;color:var(--tl);margin-bottom:24px}
+.lf{width:100%;border:2px solid var(--bd);border-radius:var(--rs);padding:14px 16px;font-family:inherit;font-size:14px;color:var(--tx);background:#fafcfa;margin-bottom:12px}
+.lf:focus{outline:none;border-color:var(--g);background:#fff}
+.lb{width:100%;padding:14px;border:none;border-radius:var(--rs);font-family:inherit;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--gd),var(--g));cursor:pointer;margin-top:8px}
+.le{color:var(--r);font-size:13px;font-weight:600;margin-top:8px;display:none}
+/* HEADER */
+.hdr{background:linear-gradient(135deg,var(--gd) 0%,var(--g) 50%,#5ab82a 100%);padding:0;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 70%,rgba(255,255,255,.08) 0%,transparent 50%),radial-gradient(circle at 70% 30%,rgba(163,76,247,.12) 0%,transparent 40%);animation:hs 8s ease-in-out infinite}
+@keyframes hs{0%,100%{transform:translate(0,0)}50%{transform:translate(-2%,1%)}}
+.hdr-in{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:40px 24px 32px;text-align:center}
+.badge{display:inline-block;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);border-radius:50px;padding:6px 20px;font-size:12px;font-weight:600;color:#fff;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+.hdr h1{font-size:clamp(22px,5vw,32px);font-weight:800;color:#fff;margin-bottom:6px;letter-spacing:-.5px}
+.hdr>div>p{font-size:14px;color:rgba(255,255,255,.85)}
+.clk{margin-top:12px;font-size:13px;color:rgba(255,255,255,.7);font-family:'Crimson Pro',serif;font-weight:500}
+/* PROGRESS */
+.prg-c{max-width:900px;margin:-20px auto 0;padding:0 24px;position:relative;z-index:2}
+.prg{background:var(--card);border-radius:var(--rd);padding:24px 28px;box-shadow:var(--shL)}
+.steps{display:flex;align-items:center;justify-content:space-between}
+.si{display:flex;flex-direction:column;align-items:center;flex:0 0 auto;position:relative;z-index:1}
+.sn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;border:3px solid var(--bd);color:var(--tl);background:var(--card);transition:all .5s cubic-bezier(.4,0,.2,1)}
+.si.active .sn{border-color:var(--g);color:#fff;background:var(--g);box-shadow:0 0 0 6px var(--gl)}
+.si.done .sn{border-color:var(--g);color:#fff;background:var(--g)}
+.si.done .sn::after{content:'\2713';font-size:18px}
+.si.done .sn span{display:none}
+.sl{font-size:11px;font-weight:600;color:var(--tl);margin-top:8px;text-align:center;text-transform:uppercase;letter-spacing:.5px;transition:color .3s}
+.si.active .sl,.si.done .sl{color:var(--gd)}
+.sline{flex:1;height:3px;background:var(--bd);margin:0 -4px;margin-bottom:20px;border-radius:2px;position:relative;overflow:hidden}
+.sline .fill{position:absolute;top:0;left:0;height:100%;width:0%;background:var(--g);border-radius:2px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.sline.done .fill{width:100%}
+/* MAIN */
+.main{max-width:900px;margin:24px auto;padding:0 24px 60px}
+/* CARDS */
+.sc{background:var(--card);border-radius:var(--rd);box-shadow:var(--sh);margin-bottom:20px;overflow:hidden;animation:su .5s ease-out both}
+@keyframes su{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.sh{padding:20px 28px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--bd)}
+.si2{width:40px;height:40px;border-radius:var(--rs);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.sh h2{font-size:16px;font-weight:700;color:var(--ac);letter-spacing:-.3px}
+.sh .cnt{margin-left:auto;font-size:12px;font-weight:600;color:var(--tl);background:var(--bg);padding:4px 12px;border-radius:20px}
+.sb{padding:8px 28px 24px}
+/* QUESTION */
+.qq{padding:18px 0;border-bottom:1px solid #f1f5f0}
+.qq:last-child{border-bottom:none}
+.ql{font-size:14px;font-weight:600;color:var(--ac);margin-bottom:4px;display:flex;align-items:flex-start;gap:8px}
+.qn{background:var(--gl);color:var(--gd);font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;flex-shrink:0;margin-top:1px}
+.qh{font-size:12.5px;color:var(--tl);margin:4px 0 10px;padding-left:38px;font-style:italic}
+.qi{width:100%;border:2px solid var(--bd);border-radius:var(--rs);padding:12px 16px;font-family:inherit;font-size:14px;color:var(--tx);background:#fafcfa;resize:vertical;min-height:80px;transition:border-color .3s,box-shadow .3s;line-height:1.6}
+.qi:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 4px var(--gl);background:#fff}
+.qi.filled{border-color:var(--g);background:#fff}
+.qi::placeholder{color:#b0b8b2;font-style:italic}
+.cc{text-align:right;font-size:11px;color:var(--tl);margin-top:4px}
+/* INFO */
+.ib{display:flex;align-items:flex-start;gap:12px;padding:16px 20px;border-radius:var(--rs);margin:16px 28px 20px;font-size:13px;line-height:1.5}
+.ib.green{background:var(--gl);color:var(--gd)}.ib.purple{background:var(--pl);color:#6b21a8}.ib.red{background:var(--rl);color:#991b1b}
+.ibi{font-size:18px;flex-shrink:0;margin-top:1px}
+/* BTN */
+.sa{padding:20px 28px 28px;text-align:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 48px;border:none;border-radius:50px;font-family:inherit;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--gd),var(--g));cursor:pointer;transition:all .3s;box-shadow:0 4px 16px rgba(67,157,15,.3);letter-spacing:.3px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(67,157,15,.4)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+/* PHASE */
+.phase{display:none}.phase.active{display:block}
+/* NAMA */
+.nb{background:var(--card);border-radius:var(--rd);box-shadow:var(--sh);padding:24px 28px;margin-bottom:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.nb label{font-size:14px;font-weight:700;color:var(--ac);white-space:nowrap}
+.nb input{flex:1;min-width:200px;border:2px solid var(--bd);border-radius:var(--rs);padding:12px 16px;font-family:inherit;font-size:15px;font-weight:600;color:var(--tx);background:#fafcfa}
+.nb input:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 4px var(--gl);background:#fff}
+/* ABC */
+.abcq{padding:20px 0;border-bottom:1px solid #f1f5f0}.abcq:last-child{border-bottom:none}
+.abcs{font-size:13px;color:var(--tx);background:#f8faf8;border-left:3px solid var(--g);padding:12px 16px;border-radius:0 var(--rs) var(--rs) 0;margin:10px 0;line-height:1.6;white-space:pre-line}
+.abco{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.ao{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border:2px solid var(--bd);border-radius:var(--rs);cursor:pointer;transition:all .25s;background:#fafcfa;user-select:none}
+.ao:hover{border-color:var(--g);background:var(--gl)}
+.ao.selected{border-color:var(--g);background:var(--gl)}
+.aol{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;background:var(--bd);color:var(--tx);flex-shrink:0;transition:all .25s;margin-top:1px}
+.ao.selected .aol{background:var(--g);color:#fff}
+.aot{font-size:13.5px;color:var(--tx);line-height:1.5}
+/* TATA TERTIB */
+.tts{margin-bottom:24px}
+.ttt{font-size:15px;font-weight:700;color:var(--ac);padding:10px 14px;background:var(--bg);border-radius:var(--rs);margin-bottom:10px;border-left:4px solid var(--g)}
+.ttst{font-size:13px;font-weight:700;color:var(--gd);margin:14px 0 6px 4px}
+.ttl{padding-left:22px;font-size:13.5px;line-height:1.7}
+.ttl li{margin-bottom:6px}.ttl li b{color:var(--ac)}
+.ttl ul,.ttl ol{padding-left:20px;margin-top:4px}.ttl ul li,.ttl ol li{margin-bottom:3px}
+/* RESULT */
+.rp{background:var(--card);border-radius:var(--rd);box-shadow:var(--shL);padding:28px;margin-bottom:20px;animation:su .5s ease-out both}
+.rp h3{font-size:18px;font-weight:700;color:var(--ac);margin-bottom:16px}
+.sbig{font-size:56px;font-weight:800;line-height:1;text-align:center}
+.slab{font-size:13px;color:var(--tl);font-weight:500;margin-top:4px;text-align:center}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px}
+.cc2{padding:16px;border-radius:var(--rs);border:1px solid var(--bd)}
+.cc2 .cn{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.cc2 .cs{font-size:28px;font-weight:800}
+.cbar{height:6px;border-radius:3px;background:var(--bd);margin-top:8px;overflow:hidden}
+.cbar-f{height:100%;border-radius:3px;transition:width 1s cubic-bezier(.4,0,.2,1)}
+.acard{background:linear-gradient(135deg,var(--gl),var(--pl));border-radius:var(--rd);padding:24px;margin-top:20px}
+.acard h4{font-size:15px;font-weight:700;color:var(--ac);margin-bottom:10px}
+.acard p{font-size:14px;color:var(--tx);line-height:1.7}
+.asec{margin-bottom:16px}.asec:last-child{margin-bottom:0}
+.asec h5{font-size:13px;font-weight:700;color:var(--gd);margin-bottom:4px}
+/* ADMIN */
+.adm{background:var(--card);border-radius:var(--rd);padding:20px 24px;box-shadow:var(--sh);margin-bottom:20px;border-left:4px solid var(--p);display:none}
+.adm h3{font-size:15px;font-weight:700;color:var(--p);margin-bottom:12px}
+.aei{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg);border-radius:var(--rs);margin-bottom:6px}
+.aei .rb{background:var(--r);color:#fff;border:none;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer}
+.aar{display:flex;gap:8px;margin-top:10px}
+.aar input{flex:1;border:2px solid var(--bd);border-radius:var(--rs);padding:10px 14px;font-family:inherit;font-size:13px}
+.aar input:focus{outline:none;border-color:var(--p)}
+.aar button{padding:10px 20px;border:none;border-radius:var(--rs);background:var(--p);color:#fff;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+/* TIMER */
+.tmr{background:var(--card);border-radius:var(--rd);padding:14px 24px;box-shadow:var(--sh);margin-bottom:20px;display:none;align-items:center;justify-content:space-between;border-left:4px solid var(--o)}
+.tmr .tl2{font-size:13px;font-weight:600;color:var(--tl)}
+.tmr .tv{font-size:22px;font-weight:800;color:var(--o);font-family:'Crimson Pro',serif}
+/* COMPLETION */
+.cmp{text-align:center;padding:60px 24px}
+.cmp-i{font-size:64px;margin-bottom:16px}
+.cmp h2{font-size:24px;font-weight:800;color:var(--gd);margin-bottom:8px}
+.cmp p{color:var(--tl);font-size:15px}
+/* TOAST */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--ac);color:#fff;padding:14px 28px;border-radius:50px;font-size:14px;font-weight:600;box-shadow:0 8px 32px rgba(0,0,0,.2);z-index:999;opacity:0;transition:all .4s cubic-bezier(.4,0,.2,1)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* LOADING OVERLAY */
+.loading{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:1000;flex-direction:column;gap:16px}
+.loading.show{display:flex}
+.loading .spinner{width:48px;height:48px;border:4px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading p{color:#fff;font-size:14px;font-weight:600}
+/* RESPONSIVE */
+@media(max-width:600px){.hdr-in{padding:28px 16px 24px}.prg{padding:16px 14px}.sl{font-size:9px}.sn{width:34px;height:34px;font-size:13px}.sh{padding:16px 18px}.sb{padding:4px 18px 18px}.nb{padding:18px}.sa{padding:16px 18px 22px}.ib{margin:12px 18px 16px}.qh{padding-left:0}.cg{grid-template-columns:1fr 1fr}}
+#ttAgreementLabel:has(input:checked){border-color:var(--g);background:var(--gl)}
+</style>
+</head>
+<body>
+<!-- LOGIN -->
+<div id="loginScreen" class="login-scr">
+<div class="login-card">
+<div style="font-size:48px;margin-bottom:12px;">📝</div>
+<h2>Assessment Magang SMK 2026</h2>
+<p>Majelis Dikdasmen & PNF — PP Muhammadiyah</p>
+<input type="email" id="loginEmail" class="lf" placeholder="Masukkan email kamu..." autocomplete="email">
+<input type="password" id="loginPw" class="lf" placeholder="Password">
+<button class="lb" onclick="doLogin()">Masuk</button>
+<div class="le" id="loginErr"></div>
+<p style="margin-top:16px;font-size:11px;color:var(--tl);">Hubungi fasilitator magang jika belum punya akses.</p>
+</div></div>
+
+<!-- LOADING -->
+<div class="loading" id="loadingOverlay"><div class="spinner"></div><p id="loadingText">Menganalisis jawaban...</p></div>
+
+<!-- APP -->
+<div id="app" style="display:none;">
+<!-- HEADER -->
+<div class="hdr"><div class="hdr-in">
+<div class="badge">Assessment Magang 2026</div>
+<h1>Assessment Tim Magang SMK</h1>
+<p>Majelis Dikdasmen & PNF — Pimpinan Pusat Muhammadiyah</p>
+<div class="clk" id="clk"></div>
+</div></div>
+<!-- PROGRESS -->
+<div class="prg-c"><div class="prg"><div class="steps">
+<div class="si active" id="s1"><div class="sn"><span>1</span></div><div class="sl">Essay<br>Perkenalan</div></div>
+<div class="sline" id="l1"><div class="fill"></div></div>
+<div class="si" id="s2"><div class="sn"><span>2</span></div><div class="sl">Soal<br>ABC</div></div>
+<div class="sline" id="l2"><div class="fill"></div></div>
+<div class="si" id="s3"><div class="sn"><span>3</span></div><div class="sl">Tata<br>Tertib</div></div>
+<div class="sline" id="l3"><div class="fill"></div></div>
+<div class="si" id="s4"><div class="sn"><span>4</span></div><div class="sl">Essay<br>Tugas</div></div>
+</div></div></div>
+<!-- MAIN -->
+<div class="main">
+<!-- ADMIN -->
+<div class="adm" id="adm">
+<h3>🔑 Panel Admin — Kelola Akses Peserta</h3>
+<div id="ejsStatus" style="padding:8px 14px;border-radius:var(--rs);font-size:12px;font-weight:600;margin-bottom:12px;"></div>
+<p style="font-size:12px;color:var(--tl);margin-bottom:12px;">Hanya <b><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="681a0705090c000706461b0905010501280f05090104460b0705">[email&#160;protected]</a></b> yang bisa menambah/hapus akses.</p>
+<div id="admList"></div>
+<div class="aar"><input type="email" id="admNewE" placeholder="Tambah email peserta baru..."><button onclick="addEmail()">+ Tambah</button></div>
+<div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--bd);">
+<p style="font-size:12px;color:var(--tl);margin-bottom:8px;">Password peserta:</p>
+<div style="display:flex;align-items:center;gap:10px;">
+<code style="background:var(--bg);padding:8px 16px;border-radius:6px;font-size:14px;font-weight:700;" id="admPw"></code>
+<button onclick="regenPw()" style="padding:6px 14px;border:1px solid var(--bd);border-radius:6px;background:#fff;font-size:11px;font-weight:600;cursor:pointer;">🔄 Ganti</button>
+</div></div></div>
+<!-- TIMER -->
+<div class="tmr" id="tmrBar"><div><div class="tl2">⏱️ Waktu Pengerjaan</div><div style="font-size:11px;color:var(--tl);">Mulai: <span id="tmrStart"></span></div></div><div class="tv" id="tmrVal">00:00:00</div></div>
+
+<!-- P1: ESSAY PERKENALAN -->
+<div class="phase active" id="p1">
+<div class="nb"><label>👤 Nama Lengkap:</label><input type="text" id="nama" placeholder="Ketik nama lengkap kamu..." autocomplete="off"></div>
+<div class="sc"><div class="sh"><div class="si2" style="background:var(--gl);">🧾</div><h2>Biodata Diri</h2><span class="cnt" id="cA">0/21</span></div>
+<div class="ib green"><span class="ibi">💡</span><span>Jawab semua pertanyaan dengan jujur dan detail. Tidak ada jawaban benar atau salah.</span></div>
+<div class="sb" id="sA"></div></div>
+<div class="sc"><div class="sh"><div class="si2" style="background:var(--pl);">🧠</div><h2>Biodata & Lingkaran Sosial</h2><span class="cnt" id="cB">0/9</span></div><div class="sb" id="sB"></div></div>
+<div class="sc"><div class="sh"><div class="si2" style="background:var(--gl);">🤝</div><h2>Teman, Sahabat, & Relasi</h2><span class="cnt" id="cC">0/7</span></div><div class="sb" id="sC"></div></div>
+<div class="sc"><div class="sh"><div class="si2" style="background:var(--pl);">👨‍👩‍👧‍👦</div><h2>Keluarga</h2><span class="cnt" id="cD">0/5</span></div><div class="sb" id="sD"></div></div>
+<div class="sc"><div class="sh"><div class="si2" style="background:var(--gl);">🎮</div><h2>Hobi & Kehidupan Pribadi</h2><span class="cnt" id="cE">0/5</span></div><div class="sb" id="sE"></div></div>
+<div class="sc"><div class="sh"><div class="si2" style="background:var(--pl);">🏫</div><h2>Sekolah & Guru</h2><span class="cnt" id="cF">0/5</span></div><div class="sb" id="sF"></div></div>
+<div class="sc"><div class="sh"><div class="si2" style="background:var(--gl);">💼</div><h2>Magang & Lingkungan Kerja</h2><span class="cnt" id="cG">0/5</span></div><div class="sb" id="sG"></div></div>
+<div class="ib purple" style="margin:0 0 16px;"><span class="ibi">📌</span><span>Pastikan semua pertanyaan terisi sebelum submit.</span></div>
+<div class="sa" style="padding:0;"><button class="btn" onclick="sub(1)">Submit Essay Perkenalan →</button></div>
+</div>
+
+<!-- P2: ABC -->
+<div class="phase" id="p2">
+<div class="nb" style="justify-content:center;"><label id="pL2"></label></div>
+<div class="sc"><div class="sh"><div class="si2" style="background:var(--gl);">🧠</div><h2>Kompetensi Kerja & Karakter</h2><span class="cnt" id="cABC1">0/30</span></div>
+<div class="ib green"><span class="ibi">⏱️</span><span>Pilih jawaban paling sesuai dirimu. Jawab jujur untuk mengenal potensimu.</span></div>
+<div class="sb" id="sABC1"></div></div>
+<div class="sc"><div class="sh"><div class="si2" style="background:var(--bl);">📊</div><h2>Kemampuan Excel & Data</h2><span class="cnt" id="cABC2">0/4</span></div><div class="sb" id="sABC2"></div></div>
+<div class="sc"><div class="sh"><div class="si2" style="background:var(--pl);">🤖</div><h2>Literasi AI & Prompt</h2><span class="cnt" id="cABC3">0/3</span></div><div class="sb" id="sABC3"></div></div>
+<div class="sc"><div class="sh"><div class="si2" style="background:var(--ol);">🎨</div><h2>Desain, Narasi & Presentasi</h2><span class="cnt" id="cABC4">0/7</span></div><div class="sb" id="sABC4"></div></div>
+<div class="ib purple" style="margin:0 0 16px;"><span class="ibi">📌</span><span>Pastikan semua 44 soal dijawab sebelum submit.</span></div>
+<div class="sa" style="padding:0;"><button class="btn" onclick="sub(2)">Submit Soal ABC →</button></div>
+</div>
+
+<!-- P3: TATA TERTIB -->
+<div class="phase" id="p3">
+<div class="nb" style="justify-content:center;"><label id="pLTT"></label></div>
+<div class="sc" style="border-top:4px solid var(--r);">
+<div class="sh" style="border-bottom:none;padding-bottom:8px;"><div class="si2" style="background:var(--rl);font-size:22px;">📜</div><div><h2 style="font-size:18px;">TATA TERTIB MAGANG</h2><p style="font-size:12px;color:var(--tl);margin-top:2px;">Majelis Dikdasmen & PNF — PP Muhammadiyah</p></div></div>
+<div class="ib red" style="margin-top:0;"><span class="ibi">⚠</span><span><b>WAJIB DIBACA SELURUHNYA.</b> Scroll sampai bawah dan centang persetujuan untuk melanjutkan.</span></div>
+<div class="sb" id="ttContent" style="max-height:500px;overflow-y:auto;border:2px solid var(--bd);border-radius:var(--rs);padding:24px;" onscroll="chkTT()">
+<div class="tts"><div class="ttt">🚨 1. DISIPLIN, KEHADIRAN & KEWAJIBAN UTAMA</div><ul class="ttl"><li>Datang maksimal pukul <b>07.00</b> (sementara)</li><li>Wajib <b>foto timestamp</b> saat tiba, kirim ke grup magang dikdasmen</li><li>Tidak boleh telat, termasuk alasan hujan, macet, kesiangan</li><li>Izin tidak masuk <b>maksimal 1 kali dalam 3 bulan</b></li><li>Jika sakit: <ul><li>Wajib ke dokter/puskesmas/klinik</li><li>Kirim foto timestamp saat di dokter</li><li>Bawa surat keterangan sakit ke kantor, baru pulang istirahat</li></ul></li><li>Jika tidak masuk, keesokan hari <b>wajib menghadap kepala sekolah</b></li><li>Jika ada program kerja <b>hingga jam 10 malam (termasuk libur)</b>, wajib hadir</li><li>Info undangan dari sekolah wajib konfirmasi ke kantor</li></ul></div>
+<div class="tts"><div class="ttt">🧠 2. SIKAP, PERILAKU & KEPATUHAN</div><ul class="ttl"><li>Wajib <b>senyum, sopan, salam,</b> menyapa semua warga gedung PP</li><li>Wajib salim saat bertemu pimpinan</li><li>Tidak boleh membantah atau komplain</li><li>Selalu siap mengerjakan tugas tambahan</li><li>Di bawah koordinasi <b>Pak Romadhon</b> (fasilitator) dan <b>Pak Ardiansyah</b> (kepala kantor)</li><li>Perintah dari orang lain <b>wajib konfirmasi</b> ke Pak Romadhon/Pak Ardiansyah</li><li>Keluar ruangan wajib <b>lapor</b> ke fasilitator/teman magang</li><li>Izin sakit perut <b>1 kali sehari</b></li></ul></div>
+<div class="tts"><div class="ttt">📱 3. PENGGUNAAN HP & KONTROL DIRI</div><ul class="ttl"><li><b>Tidak boleh bermain HP</b> selama magang</li><li><b>Tidak boleh bermain game</b> baik jam kerja maupun istirahat</li><li>YouTube wajib headset, <b>hanya jam istirahat</b></li><li>Tidak membuat kegaduhan/berteriak</li><li>Earphone <b>hanya 1 sisi</b></li><li>Earphone/headphone 2 sisi = <b>dilarang 1 pekan</b></li><li>HP dilarang dibawa ke masjid dan kamar mandi</li><li>Dilarang download film via WiFi kantor</li></ul></div>
+<div class="tts"><div class="ttt">👔 4. PENAMPILAN</div><ul class="ttl"><li>Berpakaian rapi: <ul><li><b>Senin:</b> baju praktik</li><li><b>Selasa:</b> kemeja rapi</li><li><b>Rabu:</b> seragam putih abu-abu</li><li><b>Kamis:</b> batik</li><li><b>Jumat:</b> baju muslim</li></ul></li><li>Wajib sepatu</li><li>Wajib obat ketek</li><li>Dilarang pakai parfum</li><li>Kuku dipotong setiap Jumat</li></ul></div>
+<div class="tts"><div class="ttt">💻 5. PEKERJAAN & SISTEM KERJA</div><ul class="ttl"><li>Jam pagi: Cap jari → yang piket mengepel → yang lain langsung dines</li><li>Urutan dines:<ol><li>Rekap pekerjaan hari sebelumnya di Google Sheet</li><li>Isi buku laporan dari sekolah</li><li>Kerjakan dana ta'awun (link 2026, HP kantor, rekening koran)</li><li>Tugas dari fasilitator dan kepala kantor</li></ol></li><li><b style="color:#991b1b;">Semua tugas dan dokumen dikdasmen bersifat SANGAT RAHASIA</b> — dilarang info ke siapapun</li></ul></div>
+<div class="tts"><div class="ttt">🧹 6. KEBERSIHAN, PIKET & FASILITAS</div><div class="ttst">Kebersihan Umum</div><ul class="ttl"><li>Ruangan dan meja tidak boleh berantakan</li><li>Meja di-washlap saat datang dan pulang</li><li>Sendal/sepatu wajib di rak</li></ul><div class="ttst">Piket Ruang Magang</div><ul class="ttl"><li>Refill air minum dan tisu meja fasilitator</li><li>Nyalakan AC dan 2 filter udara</li><li>Mengepel saat datang dan pulang</li><li>Buang sampah saat penuh dan pulang</li></ul><div class="ttst">Piket Ruang Pimpinan</div><ul class="ttl"><li>Cek tisu dan refill air di: meja ketua, sekretaris, rapat hijau, kepala kantor, ruang tamu, ruang rapat</li><li>Rapikan sendal/sepatu <b>minimal 4 kali sehari</b></li></ul><div class="ttst">Keamanan</div><ul class="ttl"><li>Ruangan kosong wajib dikunci, kunci dibawa saat sholat</li><li>Tas wajib di loker</li></ul></div>
+<div class="tts"><div class="ttt">🕌 7. IBADAH</div><ul class="ttl"><li><b>Sholat wajib di masjid</b></li><li>Adzan langsung ambil wudhu</li><li>Dilarang duduk di luar masjid saat menunggu iqomah</li><li>Setelah wudhu duduk berpencar</li></ul></div>
+<div class="tts" style="margin-bottom:0;"><div class="ttt">🍽️ 8. OPERASIONAL</div><ul class="ttl"><li>Piket belanja bergantian dan merata</li><li>Makan pagi dan siang dari kantor</li><li>Tambah lauk hanya bagi yang sakit dan pemulihan</li><li>Belanja <b>wajib minta nota</b>, kalau tidak ada buat nota sendiri</li><li><b>Semua larangan dari sekolah berlaku di kantor</b></li></ul></div>
+<div id="ttEnd" style="text-align:center;padding:20px 0 8px;color:var(--tl);font-size:12px;">✔ Kamu sudah membaca seluruh tata tertib</div>
+</div>
+<div id="ttHint" style="text-align:center;padding:12px;font-size:12px;color:var(--o);font-weight:600;">👇 Scroll ke bawah untuk membaca seluruh tata tertib</div>
+<div style="padding:20px 28px 28px;">
+<div id="ttAgree" style="opacity:.4;pointer-events:none;transition:all .5s;">
+<label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:16px;border:2px solid var(--bd);border-radius:var(--rs);background:#fafcfa;transition:all .3s;" id="ttAgreementLabel">
+<input type="checkbox" id="ttCb" onchange="onTTCb()" style="width:22px;height:22px;margin-top:2px;accent-color:var(--g);flex-shrink:0;">
+<span style="font-size:14px;line-height:1.5;"><b>Saya telah membaca dan memahami seluruh tata tertib magang.</b><br><span style="font-size:12.5px;color:var(--tl);">Saya bersedia mematuhi semua peraturan selama magang di Majelis Dikdasmen & PNF PP Muhammadiyah.</span></span>
+</label></div>
+<div class="sa" style="padding:16px 0 0;"><button class="btn" id="btnTT" onclick="sub(3)" disabled style="opacity:.4;">Saya Memahami & Lanjutkan →</button></div>
+</div></div></div>
+
+<!-- P4: ESSAY TUGAS -->
+<div class="phase" id="p4">
+<div class="nb" style="justify-content:center;"><label id="pL4"></label></div>
+<div class="sc"><div class="sh"><div class="si2" style="background:var(--gl);">🔧</div><h2>A. Cara Menyelesaikan Masalah</h2><span class="cnt" id="cEA">0/3</span></div>
+<div class="ib green"><span class="ibi">✍</span><span>Jawab berdasarkan pemahaman dan pendapatmu sendiri. Tulis jelas, jujur, dan terstruktur.</span></div>
+<div class="sb" id="sEA"></div></div>
+<div class="sc"><div class="sh"><div class="si2" style="background:var(--pl);">💪</div><h2>B. Cara Menghadapi Tekanan</h2><span class="cnt" id="cEB">0/3</span></div><div class="sb" id="sEB"></div></div>
+<div class="sc"><div class="sh"><div class="si2" style="background:var(--gl);">🚀</div><h2>C. Inisiatif</h2><span class="cnt" id="cEC">0/2</span></div><div class="sb" id="sEC"></div></div>
+<div class="sc"><div class="sh"><div class="si2" style="background:var(--pl);">💬</div><h2>D. Cara Berkomunikasi</h2><span class="cnt" id="cED">0/2</span></div><div class="sb" id="sED"></div></div>
+<div class="sc"><div class="sh"><div class="si2" style="background:var(--gl);">🔥</div><h2>E. Komitmen & Motivasi</h2><span class="cnt" id="cEE">0/2</span></div><div class="sb" id="sEE"></div></div>
+<div class="sc"><div class="sh"><div class="si2" style="background:var(--pl);">💻</div><h2>F. Skill (Excel, AI, Canva, PPT, Zoom)</h2><span class="cnt" id="cEF">0/3</span></div><div class="sb" id="sEF"></div></div>
+<div class="ib purple" style="margin:0 0 16px;"><span class="ibi">📌</span><span>Pastikan semua 15 soal essay terisi. Ini bagian terakhir.</span></div>
+<div class="sa" style="padding:0;"><button class="btn" onclick="sub(4)">Submit Essay Tugas & Selesai ✓</button></div>
+</div>
+
+<!-- P5: COMPLETE -->
+<div class="phase" id="p5">
+<div id="resultC"></div>
+<div class="sc"><div class="cmp"><div class="cmp-i">🎉</div><h2>Assessment Selesai!</h2><p>Terima kasih telah mengisi dengan jujur.</p><p style="margin-top:8px;font-size:13px;color:var(--tl);">Laporan telah dikirim ke admin. Kamu juga menerima ringkasan nilai.</p></div></div>
+</div>
+
+</div><!-- end main -->
+</div><!-- end app -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ===== CONFIG =====
+var ADM='romadhon.samimi@gmail.com',ADMPW='Admin@Dikdasmen2026',SK_E='asmg_emails',SK_P='asmg_pw';
+var curUser=null,isAdm=false,tmrInt=null,startTm=null,phaseTimes={};
+
+// ===== GOOGLE APPS SCRIPT CONFIG =====
+// ⚠️ GANTI URL INI SETELAH DEPLOY APPS SCRIPT:
+var GAS_URL = 'https://script.google.com/macros/s/AKfycbyHBkvnbiCiINXOfrEZitNR0K0uyhgv4bRK0S0756hrYO4AVJbSdqYNxxYDjnA55E9I/exec';
+
+// ===== CLOCK =====
+function uc(){var n=new Date();document.getElementById('clk').textContent=n.toLocaleString('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+' WIB';}
+uc();setInterval(uc,1000);
+
+// ===== ACCESS =====
+var DEFAULT_E=['nelvino16082008@gmail.com','albeenazhmi@gmail.com','imamriski922008@gmail.com','ryt033487@gmail.com'];
+function gE(){try{var l=JSON.parse(localStorage.getItem(SK_E)||'[]');DEFAULT_E.forEach(function(e){if(l.indexOf(e)===-1)l.push(e);});return l;}catch(e){return DEFAULT_E.slice();}}
+function sE(l){localStorage.setItem(SK_E,JSON.stringify(l));}
+function gP(){var p=localStorage.getItem(SK_P);if(!p){p='Magang2026';localStorage.setItem(SK_P,p);}return p;}
+
+// ===== LOGIN =====
+function doLogin(){
+  var em=document.getElementById('loginEmail').value.trim().toLowerCase(),pw=document.getElementById('loginPw').value,er=document.getElementById('loginErr');
+  er.style.display='none';
+  if(!em||!pw){er.textContent='Email dan password wajib diisi!';er.style.display='block';return;}
+  if(em===ADM&&pw===ADMPW){curUser=em;isAdm=true;document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';showAdm();toast('✅ Login Admin berhasil!');return;}
+  var al=gE();if(al.indexOf(em)!==-1&&pw==='Magang2026'){curUser=em;isAdm=false;document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';document.getElementById('adm').style.display='none';startTmr();toast('✅ Login berhasil! Selamat mengerjakan.');return;}
+  er.textContent='Email tidak terdaftar atau password salah!';er.style.display='block';
+}
+
+// ===== ADMIN =====
+function showAdm(){document.getElementById('adm').style.display='block';document.getElementById('admPw').textContent=gP();renderEL();
+  var st=document.getElementById('ejsStatus');
+  if(GAS_URL==='GANTI_DENGAN_URL_DEPLOY_KAMU'){st.style.background='var(--rl)';st.style.color='#991b1b';st.innerHTML='⚠️ Google Apps Script BELUM dikonfigurasi — hasil tidak akan terkirim otomatis.';}
+  else{st.style.background='var(--gl)';st.style.color='var(--gd)';st.innerHTML='✅ Google Apps Script aktif — hasil otomatis masuk ke Spreadsheet + email admin & peserta.';}
+}
+function renderEL(){var l=gE(),c=document.getElementById('admList'),h='';if(!l.length){c.innerHTML='<p style="color:var(--tl);font-size:12px;font-style:italic;">Belum ada email peserta.</p>';return;}for(var i=0;i<l.length;i++)h+='<div class="aei"><span>'+(i+1)+'. '+l[i]+'</span><button class="rb" onclick="remE('+i+')">Hapus</button></div>';c.innerHTML=h;}
+function addEmail(){if(!isAdm)return;var inp=document.getElementById('admNewE'),em=inp.value.trim().toLowerCase();if(!em||em.indexOf('@')===-1){toast('⚠️ Email tidak valid!');return;}var l=gE();if(l.indexOf(em)!==-1){toast('⚠️ Email sudah terdaftar!');return;}l.push(em);sE(l);inp.value='';renderEL();toast('✅ '+em+' ditambahkan!');}
+function remE(i){if(!isAdm)return;var l=gE(),r=l.splice(i,1);sE(l);renderEL();toast(r[0]+' dihapus.');}
+function regenPw(){if(!isAdm)return;var c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789',p='Mg';for(var i=0;i<6;i++)p+=c.charAt(Math.floor(Math.random()*c.length));localStorage.setItem(SK_P,p);document.getElementById('admPw').textContent=p;toast('✅ Password baru: '+p);}
+
+// ===== TIMER =====
+function startTmr(){startTm=new Date();document.getElementById('tmrStart').textContent=startTm.toLocaleString('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+' WIB';document.getElementById('tmrBar').style.display='flex';tmrInt=setInterval(function(){var d=Math.floor((new Date()-startTm)/1000),h=Math.floor(d/3600),m=Math.floor((d%3600)/60),s=d%60;document.getElementById('tmrVal').textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;},1000);}
+function stopTmr(){if(tmrInt)clearInterval(tmrInt);return document.getElementById('tmrVal').textContent;}
+
+// ===== ESSAY QUESTIONS =====
+var EQ={
+A:[{q:"Nama lengkap"},{q:"Nama panggilan"},{q:"Tempat dan tanggal lahir"},{q:"Usia"},{q:"Alamat lengkap"},{q:"Tinggal bersama siapa saat ini"},{q:"Nomor WhatsApp aktif"},{q:"Email"},{q:"Sekolah saat ini (nama sekolah, kelas, jurusan)"},{q:"Nama wali kelas"},{q:"Riwayat sekolah (SD/MI dan SMP/MTs)"},{q:"Prestasi yang pernah diraih (tuliskan semua)"},{q:"Nama ayah, pekerjaan (yang detail), dan nomor HP"},{q:"Nama ibu, pekerjaan (yang detail), dan nomor HP"},{q:"Jumlah dan nama lengkap seluruh saudara kandung"},{q:"Kamu anak ke berapa"},{q:"Hobi (minimal 3)",h:"Beri prosentase pembagian 100%. Contoh: hobi A 80%, hobi B 15%, hobi C 5%."},{q:"Setelah SMK, rencana sementara: kuliah atau bekerja?",h:"Jelaskan alasan dan rencana kamu. Beri prosentase dari 100% (contoh: kuliah 70%, bekerja 30%)."},{q:"Apakah kamu saat ini sudah memiliki pekerjaan sampingan? Sebutkan dan jelaskan.",h:"Jelaskan jenis pekerjaan, sejak kapan, dan penghasilannya."},{q:"Ceritakan satu kelebihan dirimu yang benar-benar sering terlihat dalam keseharian.",h:"Berikan contoh kejadian nyata."},{q:"Ceritakan satu kekurangan dirimu yang paling sering menjadi masalah.",h:"Jelaskan kapan muncul dan bagaimana mengatasinya."}],
+B:[{q:"Jika ayahmu menjelaskan dirimu dengan 3 kata?",h:"Jelaskan kenapa."},{q:"Jika ibumu menjelaskan dirimu dengan 3 kata?",h:"Jelaskan kenapa."},{q:"Jika sahabatmu menjelaskan dirimu dengan 3 kata?",h:"Jelaskan kenapa."},{q:"3 kekuranganmu yang paling sering disebut orang tua dan teman?",h:"Jelaskan dengan contoh."},{q:"Kamu lebih nyaman di lingkungan ramai atau sedikit orang?",h:"Jelaskan tipe interaksimu."},{q:"Siapa orang paling berpengaruh dalam hidupmu?",h:"Jelaskan kenapa."},{q:"Ceritakan hubunganmu dengan orang tua secara jujur."},{q:"Saat ada masalah, kamu bercerita kepada siapa?",h:"Jelaskan kenapa."},{q:"Dalam perbedaan pendapat, kamu mengalah atau mempertahankan?",h:"Jelaskan sikapmu."}],
+C:[{q:"Siapa sahabat terdekatmu?",h:"Kenapa dan apa yang membuat hubungan kalian bertahan?"},{q:"Hal yang pernah membuat kecewa dengan sahabat?",h:"Ceritakan dan bagaimana menyikapinya."},{q:"Sahabat salah, kamu menegur atau diam?",h:"Jelaskan alasan dan caramu."},{q:"Pernahkah menjauh dari teman?",h:"Ceritakan alasan dan pelajarannya."},{q:"Tipe teman yang kamu suka dan hindari?",h:"Jelaskan."},{q:"Pernah punya teman dekat perempuan?",h:"Ceritakan dan hal positif yang dipelajari."},{q:"Apa yang paling sering memicu kesalahpahaman dalam pertemanan?",h:"Bagaimana menyikapinya?"}],
+D:[{q:"Di keluarga, kamu berperan sebagai apa?",h:"Ceritakan sikapmu di rumah."},{q:"Apa hal paling tidak nyaman yang ada di keluargamu?",h:"Jelaskan dengan jujur."},{q:"Bagaimana keuangan keluargamu?",h:"Masih punya tanggungan atau tidak? Jika harus kuliah, siapa yang membayar?"},{q:"Paling dekat dengan siapa di keluarga?",h:"Jelaskan kenapa dan dalam hal apa berbagi."},{q:"Saat konflik keluarga, bagaimana menyelesaikannya?",h:"Ceritakan peranmu."}],
+E:[{q:"Apa yang kamu lakukan saat libur dan tidak ada guru?",h:"Ceritakan jujur."},{q:"Aktivitas yang bikin lupa waktu?",h:"Jelaskan kenapa."},{q:"Kerja sendiri atau bersama teman?",h:"Jelaskan."},{q:"Hal kecil yang bikin semangat dan bahagia?",h:"Ceritakan contoh nyata."},{q:"Gambarkan kehidupanmu 30 tahun ke depan.",h:"Rencana kuliah, menikah, anak, gaji 5/10/15/20/25/30 tahun, usaha apa dan keuntungan berapa?"}],
+F:[{q:"Siapa guru favoritmu?",h:"Jelaskan kenapa dan apa yang paling diingat."},{q:"Guru yang paling tidak disukai?",h:"Jelaskan alasan dan sikap. (maks 3 kalimat)"},{q:"Berikan 2 masukan perbaikan program yang sudah ada di sekolah dan 2 program baru untuk meningkatkan kemajuan sekolah.",h:"Jelaskan masing-masing."},{q:"Momen di sekolah yang paling mengesankan dan membahagiakan?",h:"Ceritakan detail."},{q:"Kamu tipe murid seperti apa di kelas?",h:"Jelaskan sikap saat belajar, tugas, dan interaksi."}],
+G:[{q:"Apa yang kamu tahu/dengar tentang Muhammadiyah, Dikdasmen Muhammadiyah, fasilitator magang (Pak Romadhon), dan kepala kantor (Pak Ardiansyah)?",h:"Jelaskan masing-masing."},{q:"Siapa yang pernah bercerita tentang tempat ini?",h:"Sebutkan dan apa yang disampaikan."},{q:"Dari 3 teman dalam 1 tim magang, siapa yang paling menonjol?",h:"Jelaskan kelebihan dan kekurangan masing-masing."},{q:"Apa yang kamu dengar dari kakak magang/guru tentang tempat ini?",h:"Jelaskan positif maupun menantang."},{q:"Apa saja yang kamu harapkan akan kamu dapatkan dari tempat magang ini?",h:"Sebutkan minimal 3 dan jelaskan."}]
+};
+var ES=['A','B','C','D','E','F','G'],EC={A:21,B:9,C:7,D:5,E:5,F:5,G:5};
+
+// ===== ABC QUESTIONS =====
+var AQ={c1:{n:"Kompetensi Kerja & Karakter",q:[
+{no:1,cat:"Ketelitian + Tekanan Waktu",q:"Kamu diminta rekap data cepat:\nSD Muhammadiyah 5 – NPSN 20123456\nSD Muhammadiyah 5 – NPSN 20123456\nSD Muhammadiyah 5 – NPSN 20123465\nSD Muhammadiyah 5 – NPSN 20123456\nDeadline 5 menit. Tindakan terbaik?",o:["Langsung kirim karena sebagian besar sama","Periksa semua, tandai yang beda, kirim dengan catatan","Hapus yang beda agar seragam","Tunggu instruksi ulang"],a:1,t:"ketelitian"},
+{no:2,cat:"Daya Tangkap",q:"Instruksi atasan:\n1. Ambil data dari link A\n2. Cocokkan dengan Dapodik\n3. Tandai yang tidak sesuai\n4. Upload ke drive\n5. Kirim link ke grup\n\nLangkah PALING KRUSIAL?",o:["Upload ke drive","Kirim ke grup","Cocokkan dengan Dapodik","Ambil dari link A"],a:2,t:"daya_tangkap"},
+{no:3,cat:"Prioritas",q:"Dalam waktu bersamaan:\n• Data bantuan sekolah/madrasah Muhammadiyah yang menerima bantuan dari pemerintah deadline hari ini\n• WA dari 5 sekolah komplain\n• Atasan minta rekap untuk rapat 1 jam lagi\n\nYang pertama?",o:["Balas semua WA dulu","Kerjakan rekap untuk rapat","Kerjakan bantuan karena deadline","Tunggu arahan"],a:1,t:"prioritas"},
+{no:4,cat:"Komunikasi",q:"Sekolah: \"Ini iuran apa? Kami tidak setuju\"\nRespon terbaik:",o:["\"Ini sudah ketentuan, harus dibayar\"","\"Silakan dibaca lagi suratnya\"","\"Baik Bapak/Ibu, kami jelaskan bahwa iuran ini untuk…, jika ada kendala kami siap bantu\"","Tidak dibalas"],a:2,t:"komunikasi"},
+{no:5,cat:"Mental Kerja",q:"Teman: \"Ngapain serius banget, santai aja, gak ada fee tambahan\"\nRespon terbaik:",o:["Ikut santai","Tetap kerja tanpa menanggapi","Tetap kerja dan jelaskan pentingnya tugas singkat","Ikut mengeluh"],a:2,t:"mental_kerja"},
+{no:6,cat:"Daya Tangkap",q:"Atasan jelaskan tugas panjang, kamu tangkap inti tapi bukan semua detail. Tindakan terbaik?",o:["Langsung kerjakan tanpa konfirmasi","Minta jelaskan ulang semua","Kerjakan inti lalu konfirmasi yang belum jelas","Tunggu teman jelaskan"],a:2,t:"daya_tangkap"},
+{no:7,cat:"Sikap Atasan",q:"Kamu merasa cara atasan kurang efisien. Apa yang dilakukan?",o:["Mengikuti tanpa berpikir","Sampaikan ketidaksetujuan di depan semua","Jalankan dulu, lalu beri masukan dengan cara tepat","Abaikan dan pakai cara sendiri"],a:2,t:"sikap_atasan"},
+{no:8,cat:"Ketelitian",q:"Data:\nSMP Muhammadiyah II – 30124567\nSMP Muhammadiyah 2 – 30124567\nDiminta rekap cepat. Tindakan terbaik?",o:["Anggap semua sama","Samakan jadi \"2\"","Tandai perbedaan dan konfirmasi","Pilih format paling sering"],a:2,t:"ketelitian"},
+{no:9,cat:"Adaptif",q:"Sedang rekap, tiba-tiba:\n• Atasan minta update\n• WA penting masuk\n• File error\nLangkah terbaik?",o:["Panik dan pindah-pindah","Selesaikan satu paling penting, lalu lanjut","Jawab WA dulu","Berhenti kerja"],a:1,t:"adaptif"},
+{no:10,cat:"Self-Awareness",q:"Kamu sadar sering salah karena terburu-buru. Apa yang dilakukan?",o:["Tetap kerja cepat","Menyalahkan kondisi","Mulai cek ulang sebelum kirim","Mengurangi kerja"],a:2,t:"self_awareness"},
+{no:11,cat:"Akurasi",q:"Diminta kirim laporan sekarang, tapi belum sempat cek ulang.",o:["Kirim saja","Tunda tanpa info","Kirim setelah cek cepat bagian krusial","Minta orang lain kirim"],a:2,t:"akurasi"},
+{no:12,cat:"Mental Kerja",q:"Sering diberi tugas tambahan tanpa fee.",o:["Kurangi kualitas","Tetap kerja baik sambil memahami sistem","Menolak diam-diam","Mengeluh ke teman"],a:1,t:"mental_kerja"},
+{no:13,cat:"Ketahanan",q:"Tim mulai santai, kerja melambat.",o:["Ikut santai","Tetap kerja sesuai ritme","Menegur keras","Ikut sambil mengeluh"],a:1,t:"ketahanan"},
+{no:14,cat:"Komunikasi",q:"Sekolah marah: \"Ini salah kalian, kami tidak mau bayar!\"\nPadahal kesalahan dari data sekolah. Respon terbaik?",o:["Salahkan balik dengan data","Diam agar tidak konflik","Jelaskan tenang + tunjukkan data + jaga bahasa","Iyakan agar cepat selesai"],a:2,t:"komunikasi"},
+{no:15,cat:"Self-Awareness",q:"Sering diingatkan soal ketelitian.",o:["Merasa sudah cukup baik","Mengabaikan","Mencatat kesalahan dan perbaiki pola kerja","Menunggu arahan"],a:2,t:"self_awareness"},
+{no:16,cat:"Integritas",q:"Menemukan data salah tapi memperlambat laporan tim.",o:["Biarkan","Perbaiki tanpa kasih tahu","Perbaiki dan informasikan singkat","Tunggu diperiksa orang lain"],a:2,t:"integritas"},
+{no:17,cat:"Tanggung Jawab",q:"Salah kirim data ke pihak luar.",o:["Tunggu jika tidak ada komplain","Salahkan sistem","Segera lapor dan perbaiki","Hapus jejak"],a:2,t:"tanggung_jawab"},
+{no:18,cat:"Integritas",q:"Teman minta menutupi kesalahannya.",o:["Bantu menutupi","Menolak dan sarankan dia bertanggung jawab","Diam saja","Langsung laporkan ke atasan tanpa komunikasi"],a:1,t:"integritas"},
+{no:19,cat:"Ketahanan",q:"Tugas yang sama berulang selama 2 bulan.",o:["Kurangi kualitas","Tetap konsisten dan cari cara efisien","Menunda","Mengeluh ke tim"],a:1,t:"ketahanan"},
+{no:20,cat:"Adaptif",q:"Sistem kerja diubah total tiba-tiba.",o:["Menolak karena terbiasa","Tunggu instruksi detail","Coba memahami dan menyesuaikan sambil jalan","Mengeluh ke tim"],a:2,t:"adaptif"},
+{no:21,cat:"Inisiatif",q:"Semua tugas selesai, tim lain masih sibuk.",o:["Tunggu tugas berikutnya","Istirahat","Bantu bagian lain tanpa diminta","Pura-pura sibuk"],a:2,t:"inisiatif"},
+{no:22,cat:"Akurasi",q:"Diminta hasil cepat tapi masih bisa diperbaiki.",o:["Kirim cepat agar terlihat sigap","Perbaiki secukupnya lalu kirim","Tunda lama agar sempurna","Kirim tanpa cek"],a:1,t:"akurasi"},
+{no:23,cat:"Inisiatif",q:"Atasan belum respon, tugas harus jalan.",o:["Tunggu sampai dibalas","Tanya teman lalu ikut","Ambil keputusan berdasarkan pola sebelumnya dan laporkan","Tidak mengerjakan"],a:2,t:"inisiatif"},
+{no:24,cat:"Ego",q:"Ide kamu tidak dipakai dalam rapat.",o:["Kesal dan menarik diri","Tetap kerja biasa","Memahami keputusan dan tetap berkontribusi","Tunjukkan ide kamu lebih benar"],a:2,t:"sikap_atasan"},
+{no:25,cat:"Konsistensi",q:"Tidak ada yang mengecek pekerjaanmu hari ini.",o:["Kerja seadanya","Tetap kerja sesuai standar","Menunda","Fokus hal lain"],a:1,t:"integritas"},
+{no:26,cat:"Integritas",q:"Melihat kesalahan kecil di laporan tim lain yang tidak akan diketahui atasan.",o:["Biarkan bukan tanggung jawab","Beri tahu tim tersebut langsung","Koreksi diam-diam tanpa izin","Tunggu ditanya"],a:1,t:"integritas"},
+{no:27,cat:"Tekanan Waktu",q:"Hanya 10 menit untuk tugas yang biasanya 30 menit.",o:["Kerjakan asal selesai","Fokus bagian krusial dan minimalkan kesalahan","Menolak tugas","Panik tidak selesai"],a:1,t:"prioritas"},
+{no:28,cat:"Kejujuran",q:"Tidak yakin dengan hasil kerja.",o:["Kirim saja","Simpan tanpa dikirim","Kirim dengan catatan perlu dicek ulang","Tunggu tanpa tindakan"],a:2,t:"tanggung_jawab"},
+{no:29,cat:"Batasan Peran",q:"Diminta tugas di luar peran yang cukup penting.",o:["Menolak langsung","Mengerjakan tanpa konfirmasi","Konfirmasi lalu kerjakan jika disetujui","Mengabaikan"],a:2,t:"adaptif"},
+{no:30,cat:"Karakter Inti",q:"Tanpa tekanan, pengawasan, dan keuntungan, kamu tetap bekerja baik karena:",o:["Takut dimarahi","Ingin terlihat bagus","Sudah menjadi kebiasaan dan tanggung jawab pribadi","Tidak ada pilihan lain"],a:2,t:"integritas"}
+]},
+c2:{n:"Excel & Data",q:[
+{no:31,cat:"Rekap Besar",q:"1.200 data dari 3 sumber, banyak duplikat, deadline 1 jam. Langkah efektif?",o:["Gabung lalu hitung manual","Standarisasi kolom, Remove Duplicates + Pivot","Pilih satu sumber rapi","Kirim data mentah"],a:1,t:"excel"},
+{no:32,cat:"Validasi",q:"Memastikan NPSN valid vs data referensi. Pendekatan terbaik?",o:["Cek manual satu per satu","VLOOKUP/XLOOKUP untuk mencocokkan","Asumsikan data benar","Cek sebagian saja"],a:1,t:"excel"},
+{no:33,cat:"Error Tersembunyi",q:"Total iuran tidak sesuai padahal sudah dijumlahkan. Kemungkinan?",o:["Rumus salah total","Ada data format teks atau kosong tersembunyi","Excel error","Tidak perlu dicek"],a:1,t:"excel"},
+{no:34,cat:"Analisa Cepat",q:"\"Tampilkan 10 sekolah iuran terbesar dalam 5 menit.\" Langkah terbaik?",o:["Urutkan manual","Sort descending kolom nominal","Baca satu per satu","Buat ulang tabel"],a:1,t:"excel"}
+]},
+c3:{n:"Literasi AI",q:[
+{no:35,cat:"Prompt",q:"Membuat WA resmi iuran: sopan, jelas, tidak memicu konflik. Prompt terbaik?",o:["\"Buatkan pesan WA resmi... sopan, jelas, tidak bertele-tele, mudah dipahami kepala sekolah, tidak menimbulkan konflik\"","\"Buatkan pesan WA... bahasa formal, sertakan tujuan iuran, kalimat efektif, hindari konflik, dipahami penerima berbeda latar belakang\"","\"Buatkan pesan WA panjang, lengkap, jelaskan semua detail\"","\"Tolong buatkan pesan WA iuran yang baik dan benar\""],a:1,t:"ai"},
+{no:36,cat:"Iterasi",q:"Output AI cukup baik tapi terlalu panjang. Langkah terbaik?",o:["\"Ringkas... lebih singkat, padat, tetap pertahankan inti serta nada sopan tanpa hilangkan informasi penting\"","\"Perbaiki... lebih efektif, tidak bertele-tele, tetap jelas\"","\"Buat ulang lebih pendek\"","Edit manual tanpa AI"],a:0,t:"ai"},
+{no:37,cat:"Structuring",q:"Data mentah campur ingin dijadikan laporan rapi. Prompt terbaik?",o:["\"Ubah data berikut menjadi tabel rapi kolom: nama sekolah, NPSN, status pembayaran, susun siap laporan\"","\"Rapikan data berikut jadi laporan jelas dan sistematis\"","\"Buatkan tabel dari data berikut\"","\"Perbaiki data ini agar rapi\""],a:0,t:"ai"}
+]},
+c4:{n:"Desain, Narasi & Presentasi",q:[
+{no:38,cat:"Canva",q:"Poster info pembayaran iuran. Konsep desain terbaik?",o:["Banyak warna cerah, ikon, elemen dekoratif","Logo besar tengah, info kecil di bawah","Judul jelas \"Pembayaran Iuran\", poin penting, layout rapi kontras","Satu paragraf panjang"],a:2,t:"desain"},
+{no:39,cat:"Narasi Dana",q:"Menjelaskan penggunaan dana iuran secara jelas.",o:["\"Dana iuran untuk mendukung pelaksanaan program yang disusun, penggunaan disesuaikan kebutuhan tiap kegiatan\"","\"Dana iuran bagian dari identitas program mencerminkan keterlibatan berbagai pihak\"","\"Dana iuran dikelola dalam kerangka sistem yang ditetapkan\"","\"Dana iuran bagian penting mendukung keberlangsungan program\""],a:0,t:"narasi"},
+{no:40,cat:"Narasi Data",q:"Menyampaikan data belum lengkap tanpa menyalahkan.",o:["\"Bapak/Ibu, data belum sesuai kebutuhan sistem\"","\"Bapak/Ibu, kelengkapan data bagian penting mendukung keberhasilan program\"","\"Bapak/Ibu, sistem memerlukan data lengkap sesuai ketentuan\"","\"Bapak/Ibu, kami informasikan terdapat data belum lengkap, mohon kesediaan melengkapi\""],a:3,t:"narasi"},
+{no:41,cat:"Hirarki Visual",q:"Flyer kegiatan nasional, info utama ditangkap 3 detik.",o:["Semua font hampir sama ukuran","Judul paling besar, diikuti tanggal/lokasi lebih kecil, deskripsi berurutan atas-bawah","Background foto full tanpa kontras","Banyak elemen dekoratif sekitar teks"],a:1,t:"desain"},
+{no:42,cat:"PPT",q:"Slide proposal ke sponsor agar mudah dipahami singkat.",o:["Satu slide paragraf panjang","Poin utama (tujuan, manfaat, dana) teks singkat + visual sederhana","Slide penuh animasi dan variasi warna","Slide banyak data dan angka detail"],a:1,t:"desain"},
+{no:43,cat:"Zoom",q:"Operator Zoom acara nasional, ratusan peserta, ramai, host belum masuk. Tindakan terbaik?",o:["Mute all, pastikan narasumber siap, jaga kondisi kondusif","Mute all, fokus peserta masuk lancar, tunggu instruksi host","Tunggu host masuk dulu","Atur peserta bertahap sambil jawab chat"],a:0,t:"adaptif"},
+{no:44,cat:"Prompt Lanjutan",q:"Data mentah ingin AI rapikan jadi laporan terstruktur. Prompt terbaik?",o:["\"Ubah data... tabel rapi kolom: nama sekolah, NPSN, status pembayaran, susun siap laporan\"","\"Rapikan data jadi laporan jelas sistematis\"","\"Buatkan tabel dari data\"","\"Perbaiki data agar rapi\""],a:0,t:"ai"}
+]}};
+
+// ===== ESSAY TUGAS =====
+var ET={
+EA:[{q:"Kamu diminta kirim data sekolah ke pusat, beberapa data belum lengkap, deadline 1 jam. Apa yang kamu lakukan?",h:"Jelaskan langkah-langkahnya rinci."},{q:"Dalam satu waktu dapat 3 tugas:\n• Laporan program bantuan pemerintah ke sekolah Muhammadiyah deadline hari ini\n• Merekap data kontak Dikdasmen se-Indonesia\n• Banyak WA masuk dari sekolah yang isinya komplain",h:"Bagaimana menentukan prioritas dan mengeksekusinya?"},{q:"Sudah mengerjakan tugas, ternyata ada kesalahan setelah dikirim ke atasan. Apa yang dilakukan?",h:"Jelaskan respon dan langkah perbaikan."}],
+EB:[{q:"Harus kerja hingga malam, besok tetap datang pagi. Bagaimana menyikapinya?"},{q:"Diminta respon WA sekolah yang komplain keras karena tidak paham program.",h:"Bagaimana merespon dan mengendalikan situasi?"},{q:"Fasilitator menegur keras hasil kerja karena kurang teliti. Apa yang dilakukan setelah itu?"}],
+EC:[{q:"Saat tidak ada tugas, apa yang dilakukan di kantor?",h:"Jelaskan konkret."},{q:"Ada pekerjaan bukan tugasmu tapi menghambat tim jika tidak dikerjakan.",h:"Apa tindakanmu?"}],
+ED:[{q:"Diminta rekap data sekolah untuk pimpinan, data dari sekolah tidak sesuai.",h:"Bagaimana menyampaikan ke sekolah tanpa menimbulkan masalah?"},{q:"Sekolah menolak bayar iuran wajib karena tidak setuju konsepnya.",h:"Bagaimana menjelaskan dan menghadapi situasi tersebut?"}],
+EE:[{q:"Pekerjaan dan tekanan makin banyak. Mengundurkan diri atau bertahan?",h:"Jelaskan alasanmu."},{q:"Tempat magang sering kerja malam, tanpa upah, sering lembur.",h:"Bagaimana sikapmu?"}],
+EF:[{q:"(Excel) Data sekolah dari berbagai sumber, format beda, banyak duplikasi.",h:"Bagaimana merapikan dan memastikan data siap digunakan?"},{q:"(AI/Prompt) Diminta membuat pesan WA penagihan iuran wajib sekolah pakai AI.",h:"Susun prompt agar hasilnya sesuai kebutuhan!"},{q:"(Desain) Diminta buat poster (Canva), slide (PPT), dan atur Zoom.",h:"Apa prinsip utama agar semua efektif dan tidak membingungkan audiens?"}]
+};
+var ETS=['EA','EB','EC','ED','EE','EF'],ETC={EA:3,EB:3,EC:2,ED:2,EE:2,EF:3};
+
+// ===== TRAIT LABELS =====
+var TL={ketelitian:"Ketelitian",daya_tangkap:"Daya Tangkap",prioritas:"Prioritas & Fokus",komunikasi:"Komunikasi",mental_kerja:"Mental Kerja",adaptif:"Adaptif & Fleksibel",self_awareness:"Kesadaran Diri",akurasi:"Akurasi",integritas:"Integritas",tanggung_jawab:"Tanggung Jawab",ketahanan:"Ketahanan & Konsistensi",sikap_atasan:"Sikap ke Atasan",inisiatif:"Inisiatif",excel:"Kemampuan Excel",ai:"Literasi AI",desain:"Desain & Visual",narasi:"Narasi & Komunikasi Tertulis"};
+
+// ===== RENDER =====
+function rE(id,qs,pfx){var c=document.getElementById(id),h='';for(var i=0;i<qs.length;i++){var q=qs[i],qid=pfx+'_'+i;h+='<div class="qq"><div class="ql"><span class="qn">'+pfx+(i+1)+'</span> '+q.q+'</div>';if(q.h)h+='<div class="qh">'+q.h+'</div>';h+='<textarea class="qi ei" id="'+qid+'" data-s="'+pfx+'" placeholder="Tulis jawaban kamu..." rows="3" oninput="oI(this)"></textarea><div class="cc" id="cc_'+qid+'">0 karakter</div></div>';}c.innerHTML=h;}
+function rA(id,qs,ck){var c=document.getElementById(id),h='',lt=['A','B','C','D'];for(var i=0;i<qs.length;i++){var q=qs[i],qid='abc_'+ck+'_'+i;h+='<div class="abcq"><div class="ql"><span class="qn">'+q.no+'</span> <span style="font-size:11px;color:var(--tl);font-weight:500;">('+q.cat+')</span></div><div class="abcs">'+q.q+'</div><div class="abco" id="opts_'+qid+'">';for(var j=0;j<q.o.length;j++)h+='<div class="ao" data-q="'+qid+'" data-v="'+j+'" onclick="selA(this)"><div class="aol">'+lt[j]+'</div><div class="aot">'+q.o[j]+'</div></div>';h+='</div></div>';}c.innerHTML=h;}
+
+// INIT RENDER
+for(var s=0;s<ES.length;s++)rE('s'+ES[s],EQ[ES[s]],ES[s]);
+rA('sABC1',AQ.c1.q,'c1');rA('sABC2',AQ.c2.q,'c2');rA('sABC3',AQ.c3.q,'c3');rA('sABC4',AQ.c4.q,'c4');
+for(var s=0;s<ETS.length;s++)rE('s'+ETS[s],ET[ETS[s]],ETS[s]);
+
+// ===== INPUT =====
+function oI(el){var l=el.value.trim().length;var cc=document.getElementById('cc_'+el.id);if(cc)cc.textContent=l+' karakter';el.classList.toggle('filled',l>0);uC();}
+function uC(){
+  for(var k=0;k<ES.length;k++){var sc=ES[k],t=EC[sc],f=0;for(var i=0;i<t;i++){var el=document.getElementById(sc+'_'+i);if(el&&el.value.trim())f++;}var ce=document.getElementById('c'+sc);if(ce)ce.textContent=f+'/'+t;}
+  var ck=['c1','c2','c3','c4'],ci=['cABC1','cABC2','cABC3','cABC4'];
+  for(var c=0;c<ck.length;c++){var qs=AQ[ck[c]].q,an=0;for(var i=0;i<qs.length;i++){if(document.querySelector('#opts_abc_'+ck[c]+'_'+i+' .ao.selected'))an++;}var el2=document.getElementById(ci[c]);if(el2)el2.textContent=an+'/'+qs.length;}
+  for(var e=0;e<ETS.length;e++){var es=ETS[e],et=ETC[es],ef=0;for(var i=0;i<et;i++){var el3=document.getElementById(es+'_'+i);if(el3&&el3.value.trim())ef++;}var ce2=document.getElementById('c'+es);if(ce2)ce2.textContent=ef+'/'+et;}
+}
+function selA(el){var q=el.getAttribute('data-q'),sibs=document.querySelectorAll('[data-q="'+q+'"]');for(var i=0;i<sibs.length;i++)sibs[i].classList.remove('selected');el.classList.add('selected');uC();}
+
+// ===== TOAST =====
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},3000);}
+
+// ===== TATA TERTIB =====
+var ttOk=false;
+function chkTT(){var el=document.getElementById('ttContent');if(!el)return;if((el.scrollHeight-el.scrollTop-el.clientHeight)<30&&!ttOk){ttOk=true;document.getElementById('ttAgree').style.opacity='1';document.getElementById('ttAgree').style.pointerEvents='auto';document.getElementById('ttHint').style.display='none';}}
+function onTTCb(){var cb=document.getElementById('ttCb'),btn=document.getElementById('btnTT');btn.disabled=!cb.checked;btn.style.opacity=cb.checked?'1':'.4';}
+
+// ===== SUBMIT =====
+function sub(p){
+  var nm=document.getElementById('nama').value.trim();
+  if(p===1){
+    if(!nm){toast('⚠️ Isi nama lengkap!');document.getElementById('nama').focus();return;}
+    var af=document.querySelectorAll('#p1 .ei'),em=[];for(var i=0;i<af.length;i++)if(!af[i].value.trim())em.push(af[i]);
+    if(em.length){toast('⚠️ Masih '+em.length+' pertanyaan kosong!');em[0].focus();em[0].style.borderColor='#ef4444';setTimeout(function(){em[0].style.borderColor='';},2000);return;}
+    phaseTimes.p1=document.getElementById('tmrVal').textContent;
+    saveD(1);document.getElementById('pL2').textContent='Peserta: '+nm;goP(2);toast('✅ Essay Perkenalan disimpan!');
+  }else if(p===2){
+    var tQ=0,tA=0,ck=['c1','c2','c3','c4'];for(var c=0;c<ck.length;c++){var qs=AQ[ck[c]].q;tQ+=qs.length;for(var i=0;i<qs.length;i++)if(document.querySelector('#opts_abc_'+ck[c]+'_'+i+' .ao.selected'))tA++;}
+    if(tA<tQ){toast('⚠️ Masih '+(tQ-tA)+' soal belum dijawab!');return;}
+    phaseTimes.p2=document.getElementById('tmrVal').textContent;
+    saveD(2);showRes();document.getElementById('pLTT').textContent='Peserta: '+nm;goP(3);toast('✅ Soal ABC disimpan!');
+  }else if(p===3){
+    if(!document.getElementById('ttCb').checked){toast('⚠️ Centang persetujuan!');return;}
+    phaseTimes.p3=document.getElementById('tmrVal').textContent;
+    saveD(3);document.getElementById('pL4').textContent='Peserta: '+nm;goP(4);toast('✅ Tata tertib diterima!');
+  }else if(p===4){
+    var af2=document.querySelectorAll('#p4 .ei'),em2=[];for(var i=0;i<af2.length;i++)if(!af2[i].value.trim())em2.push(af2[i]);
+    if(em2.length){toast('⚠️ Masih '+em2.length+' soal kosong!');em2[0].focus();em2[0].style.borderColor='#ef4444';setTimeout(function(){em2[0].style.borderColor='';},2000);return;}
+    var dur=stopTmr();phaseTimes.p4=dur;
+    saveD(4);
+    var key='asmg_'+nm.replace(/\s+/g,'_').toLowerCase(),fd={};try{fd=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+    fd.duration=dur;fd.phaseTimes=phaseTimes;fd.email=curUser;fd.abc_score=compileABC();
+    localStorage.setItem(key,JSON.stringify(fd));
+    runAnalysis(nm,fd);
+  }
+}
+
+function goP(t){var ps=document.querySelectorAll('.phase');for(var i=0;i<ps.length;i++)ps[i].classList.remove('active');document.getElementById('p'+t).classList.add('active');for(var s=1;s<=4;s++){var st=document.getElementById('s'+s),ln=document.getElementById('l'+s);st.classList.remove('active','done');if(s<t){st.classList.add('done');if(ln)ln.classList.add('done');}else if(s===t&&t<=4)st.classList.add('active');}if(t===5){for(var s=1;s<=4;s++){document.getElementById('s'+s).classList.add('done');var ln2=document.getElementById('l'+s);if(ln2)ln2.classList.add('done');}}window.scrollTo({top:0,behavior:'smooth'});}
+
+// ===== SAVE =====
+function saveD(p){
+  var nm=document.getElementById('nama').value.trim(),key='asmg_'+nm.replace(/\s+/g,'_').toLowerCase(),ex={};
+  try{ex=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+  var ts=new Date().toLocaleString('id-ID',{timeZone:'Asia/Jakarta'});
+  if(p===1){
+    var ans={},qTexts={};
+    for(var s=0;s<ES.length;s++){var sc=ES[s];ans[sc]=[];qTexts[sc]=[];
+      for(var i=0;i<EC[sc];i++){var el=document.getElementById(sc+'_'+i);ans[sc].push(el?el.value.trim():'');qTexts[sc].push(EQ[sc][i]?EQ[sc][i].q:'');}}
+    ex.nama=nm;ex.essay1=ans;ex.essay1_questions=qTexts;ex.ts1=ts;
+  }
+  else if(p===2){var aa={},ck=['c1','c2','c3','c4'];for(var c=0;c<ck.length;c++){var qs=AQ[ck[c]].q;aa[ck[c]]=[];for(var i=0;i<qs.length;i++){var sel=document.querySelector('#opts_abc_'+ck[c]+'_'+i+' .ao.selected');var v=sel?parseInt(sel.getAttribute('data-v')):-1;aa[ck[c]].push({no:qs[i].no,ans:v,cor:qs[i].a,ok:v===qs[i].a,t:qs[i].t});}}ex.abc=aa;ex.ts2=ts;}
+  else if(p===3){ex.tt_ok=true;ex.ts3=ts;}
+  else if(p===4){
+    var ea={},eqTexts={};
+    for(var s=0;s<ETS.length;s++){var es=ETS[s];ea[es]=[];eqTexts[es]=[];
+      for(var i=0;i<ETC[es];i++){var el=document.getElementById(es+'_'+i);ea[es].push(el?el.value.trim():'');eqTexts[es].push(ET[es][i]?ET[es][i].q:'');}}
+    ex.essay2=ea;ex.essay2_questions=eqTexts;ex.ts4=ts;
+  }
+  localStorage.setItem(key,JSON.stringify(ex));
+}
+
+// ===== COMPILE ABC =====
+function compileABC(){
+  var ck=['c1','c2','c3','c4'],tc=0,tq=0,ts2={},tt={},cr={};
+  var cn={c1:'Kompetensi Kerja',c2:'Excel & Data',c3:'Literasi AI',c4:'Desain & Narasi'};
+  for(var c=0;c<ck.length;c++){var qs=AQ[ck[c]].q,cc=0;for(var i=0;i<qs.length;i++){var sel=document.querySelector('#opts_abc_'+ck[c]+'_'+i+' .ao.selected');var v=sel?parseInt(sel.getAttribute('data-v')):-1;if(v===qs[i].a){tc++;cc++;}tq++;var t=qs[i].t;if(!ts2[t]){ts2[t]=0;tt[t]=0;}tt[t]++;if(v===qs[i].a)ts2[t]++;}cr[ck[c]]={n:cn[ck[c]],c:cc,t:qs.length,p:Math.round(cc/qs.length*100)};}
+  var pct=Math.round(tc/tq*100),gr=pct>=90?'A (Sangat Baik)':pct>=80?'B+ (Baik)':pct>=70?'B (Cukup Baik)':pct>=60?'C+ (Cukup)':pct>=50?'C (Kurang)':'D (Perlu Bimbingan)';
+  var tr={},st=[],wk=[],tks=Object.keys(ts2);
+  for(var i=0;i<tks.length;i++){var tk=tks[i],tp=Math.round(ts2[tk]/tt[tk]*100);tr[tk]={l:TL[tk]||tk,s:ts2[tk],t:tt[tk],p:tp};if(tp>=80)st.push(TL[tk]||tk);else if(tp<50)wk.push(TL[tk]||tk);}
+  return{correct:tc,total:tq,pct:pct,grade:gr,cats:cr,traits:tr,strong:st,weak:wk};
+}
+
+// ===== SHOW RESULTS (ABC) =====
+function showRes(){
+  var sc=compileABC(),h='',col=sc.pct>=80?'var(--g)':sc.pct>=60?'var(--o)':'var(--r)';
+  h+='<div class="rp"><h3>📊 Hasil Soal ABC</h3><div class="sbig" style="color:'+col+';">'+sc.pct+'%</div><div class="slab">'+sc.correct+'/'+sc.total+' benar — Grade: <b>'+sc.grade+'</b></div>';
+  h+='<div class="cg">';var cn={c1:'Kompetensi Kerja',c2:'Excel & Data',c3:'Literasi AI',c4:'Desain & Narasi'},cc={c1:'var(--g)',c2:'var(--b)',c3:'var(--p)',c4:'var(--o)'},ck=['c1','c2','c3','c4'];
+  for(var c=0;c<ck.length;c++){var cs=sc.cats[ck[c]];h+='<div class="cc2"><div class="cn" style="color:'+cc[ck[c]]+';">'+cn[ck[c]]+'</div><div class="cs" style="color:'+cc[ck[c]]+';">'+cs.p+'%</div><div style="font-size:11px;color:var(--tl);">'+cs.c+'/'+cs.t+'</div><div class="cbar"><div class="cbar-f" style="width:'+cs.p+'%;background:'+cc[ck[c]]+';"></div></div></div>';}
+  h+='</div></div>';
+  // Traits
+  h+='<div class="rp"><h3>🧠 Analisis Karakter & Potensi</h3><div class="acard"><div class="asec"><h5>⭐ Kekuatan</h5><p>'+(sc.strong.length?'<b>'+sc.strong.join(', ')+'</b> — fondasi karakter solid.':'Belum ada area yang sangat menonjol.')+'</p></div>';
+  h+='<div class="asec"><h5>🚧 Perlu Dikembangkan</h5><p>'+(sc.weak.length?'<b>'+sc.weak.join(', ')+'</b> — bisa ditingkatkan dengan mentoring.':'Tidak ada kelemahan signifikan.')+'</p></div>';
+  h+='<div class="asec"><h5>📝 Ringkasan</h5><p>'+(sc.pct>=80?'Pemahaman <b>sangat baik</b>. Siap diberi tanggung jawab bertahap.':sc.pct>=65?'Potensi <b>baik</b>. Cocok mentoring aktif.':sc.pct>=50?'Potensi <b>cukup</b>. Perlu bimbingan intensif.':'Tahap <b>awal pengembangan</b>. Perlu pendampingan.')+'</p></div></div>';
+  // Detail bars
+  h+='<div style="margin-top:20px;"><h4 style="font-size:14px;font-weight:700;margin-bottom:12px;">Detail per Aspek:</h4>';
+  var tks=Object.keys(sc.traits);for(var i=0;i<tks.length;i++){var tk=tks[i],tr=sc.traits[tk],tc2=tr.p>=80?'var(--g)':tr.p>=50?'var(--o)':'var(--r)';
+  h+='<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="font-weight:600;">'+tr.l+'</span><span style="font-weight:700;color:'+tc2+';">'+tr.p+'% ('+tr.s+'/'+tr.t+')</span></div><div class="cbar"><div class="cbar-f" style="width:'+tr.p+'%;background:'+tc2+';"></div></div></div>';}
+  h+='</div></div>';
+  document.getElementById('resultC').innerHTML=h;
+}
+
+// ===== ANALYSIS ENGINE =====
+function runAnalysis(nama,data){
+  showLoading('Menganalisis jawaban...');
+  // Try AI first, fallback to rule-based
+  tryAIAnalysis(nama,data).then(function(result){
+    hideLoading();
+    finalizeReport(nama,data,result);
+  }).catch(function(){
+    hideLoading();
+    var result=ruleBasedAnalysis(nama,data);
+    finalizeReport(nama,data,result);
+  });
+}
+
+function showLoading(msg){document.getElementById('loadingText').textContent=msg;document.getElementById('loadingOverlay').classList.add('show');}
+function hideLoading(){document.getElementById('loadingOverlay').classList.remove('show');}
+
+// ===== AI ANALYSIS =====
+function tryAIAnalysis(nama,data){
+  return new Promise(function(resolve,reject){
+    try{
+      var essay1=data.essay1||{};var essay2=data.essay2||{};var abc=data.abc_score||{};
+      var prompt='Kamu adalah assessor profesional untuk program magang SMK di organisasi Muhammadiyah.\n\nAnalisis jawaban peserta berikut dan berikan penilaian dalam format JSON SAJA (tanpa markdown):\n\n';
+      prompt+='NAMA: '+nama+'\n\n';
+      // Include essay sections summary
+      var secNames={A:'Biodata',B:'Lingkaran Sosial',C:'Teman & Relasi',D:'Keluarga',E:'Hobi & Kehidupan',F:'Sekolah & Guru',G:'Magang'};
+      for(var s in secNames){if(essay1[s]){prompt+='['+secNames[s]+']\n';for(var i=0;i<essay1[s].length;i++)if(essay1[s][i])prompt+=(i+1)+'. '+essay1[s][i].substring(0,200)+'\n';prompt+='\n';}}
+      var etNames={EA:'Cara Menyelesaikan Masalah',EB:'Menghadapi Tekanan',EC:'Inisiatif',ED:'Komunikasi',EE:'Komitmen & Motivasi',EF:'Skill'};
+      for(var s in etNames){if(essay2[s]){prompt+='[Essay Tugas: '+etNames[s]+']\n';for(var i=0;i<essay2[s].length;i++)if(essay2[s][i])prompt+=(i+1)+'. '+essay2[s][i].substring(0,300)+'\n';prompt+='\n';}}
+      prompt+='[ABC Score] '+abc.correct+'/'+abc.total+' ('+abc.pct+'%) Grade: '+abc.grade+'\n';
+      if(abc.strong&&abc.strong.length)prompt+='Kekuatan: '+abc.strong.join(', ')+'\n';
+      if(abc.weak&&abc.weak.length)prompt+='Kelemahan: '+abc.weak.join(', ')+'\n\n';
+      prompt+='Berikan JSON dengan format:\n{"biodata_lengkap":true/false,"karakter_sosial":"max 30 kata","karakter_relasi":"max 30 kata","karakter_keluarga":"max 30 kata","karakter_hobi":"max 30 kata","karakter_sekolah":"max 30 kata","penilaian_magang":"max 30 kata","essay_masalah":"max 30 kata penilaian","essay_tekanan":"max 30 kata penilaian","essay_inisiatif":"max 30 kata penilaian","essay_komunikasi":"max 30 kata penilaian","essay_komitmen":"max 30 kata penilaian","essay_skill":"max 30 kata penilaian","nilai_essay_masalah":0-100,"nilai_essay_tekanan":0-100,"nilai_essay_inisiatif":0-100,"nilai_essay_komunikasi":0-100,"nilai_essay_komitmen":0-100,"nilai_essay_skill":0-100,"kesimpulan":"max 50 kata","potensi":"max 30 kata","rekomendasi":"max 30 kata"}';
+
+      fetch('https://api.anthropic.com/v1/messages',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})
+      }).then(function(r){return r.json();}).then(function(d){
+        var txt=d.content.map(function(c){return c.text||'';}).join('');
+        txt=txt.replace(/```json|```/g,'').trim();
+        var parsed=JSON.parse(txt);
+        parsed._source='ai';
+        resolve(parsed);
+      }).catch(function(e){console.error('AI error:',e);reject(e);});
+    }catch(e){reject(e);}
+  });
+}
+
+// ===== RULE-BASED ANALYSIS =====
+function ruleBasedAnalysis(nama,data){
+  var e1=data.essay1||{},e2=data.essay2||{},abc=data.abc_score||{};
+  var r={_source:'rule-based'};
+  // Biodata completeness
+  var bioFilled=0;if(e1.A)for(var i=0;i<e1.A.length;i++)if(e1.A[i]&&e1.A[i].length>1)bioFilled++;
+  r.biodata_lengkap=bioFilled>=19;
+  // Character reads (keyword-based)
+  r.karakter_sosial=readChar(e1.B,'sosial');
+  r.karakter_relasi=readChar(e1.C,'relasi');
+  r.karakter_keluarga=readChar(e1.D,'keluarga');
+  r.karakter_hobi=readChar(e1.E,'hobi');
+  r.karakter_sekolah=readChar(e1.F,'sekolah');
+  r.penilaian_magang=readChar(e1.G,'magang');
+  // Essay tugas scoring
+  var etCats={EA:{k:'essay_masalah',n:'nilai_essay_masalah'},EB:{k:'essay_tekanan',n:'nilai_essay_tekanan'},EC:{k:'essay_inisiatif',n:'nilai_essay_inisiatif'},ED:{k:'essay_komunikasi',n:'nilai_essay_komunikasi'},EE:{k:'essay_komitmen',n:'nilai_essay_komitmen'},EF:{k:'essay_skill',n:'nilai_essay_skill'}};
+  for(var cat in etCats){var answers=e2[cat]||[];var totalLen=0,detailScore=0;
+    for(var i=0;i<answers.length;i++){var a=answers[i]||'';totalLen+=a.length;if(a.length>100)detailScore+=30;else if(a.length>50)detailScore+=20;else if(a.length>20)detailScore+=10;
+    if(a.match(/langkah|pertama|kedua|kemudian|lalu|selanjutnya/gi))detailScore+=5;if(a.match(/karena|alasan|sebab/gi))detailScore+=5;if(a.match(/saya|aku|akan/gi))detailScore+=3;}
+    var avgLen=answers.length?totalLen/answers.length:0;var score=Math.min(100,Math.round(detailScore/(answers.length||1)*1.5));
+    if(avgLen>150)score=Math.min(100,score+10);
+    r[etCats[cat].n]=Math.max(30,Math.min(100,score));
+    r[etCats[cat].k]=avgLen>100?'Jawaban cukup detail dan terstruktur.':avgLen>50?'Jawaban singkat, perlu lebih elaboratif.':'Jawaban terlalu singkat, kurang mendalam.';}
+  // Overall
+  var avgScore=0,cnt=0;for(var cat in etCats){avgScore+=r[etCats[cat].n];cnt++;}avgScore=Math.round(avgScore/cnt);
+  var abcPct=abc.pct||0;var overall=Math.round((abcPct*0.4)+(avgScore*0.6));
+  r.kesimpulan=overall>=75?'Kandidat menunjukkan potensi baik secara keseluruhan dengan karakter yang cukup solid untuk lingkungan kerja.':overall>=55?'Kandidat memiliki potensi yang perlu dikembangkan lebih lanjut melalui bimbingan aktif selama magang.':'Kandidat masih dalam tahap awal, memerlukan pendampingan intensif dan pengenalan bertahap.';
+  r.potensi=abc.strong&&abc.strong.length?'Kuat di: '+abc.strong.slice(0,3).join(', '):'Potensi merata, belum ada yang sangat menonjol.';
+  r.rekomendasi=abc.weak&&abc.weak.length?'Perlu dikembangkan: '+abc.weak.slice(0,3).join(', '):'Tidak ada kelemahan signifikan yang teridentifikasi.';
+  return r;
+}
+
+function readChar(answers,type){
+  if(!answers||!answers.length)return'Data tidak tersedia untuk analisis.';
+  var all=answers.join(' ').toLowerCase();var len=all.length;
+  if(len<50)return'Jawaban terlalu singkat untuk dibaca karakternya.';
+  var traits=[];
+  if(all.match(/jujur|terus terang|terbuka/))traits.push('jujur');
+  if(all.match(/sabar|tenang|tidak emosi/))traits.push('sabar');
+  if(all.match(/rajin|tekun|giat|semangat/))traits.push('rajin');
+  if(all.match(/malu|pendiam|introvert|sendiri/))traits.push('introvert');
+  if(all.match(/berani|percaya diri|tidak takut/))traits.push('percaya diri');
+  if(all.match(/tanggung jawab|bertanggung/))traits.push('bertanggung jawab');
+  if(all.match(/keras kepala|ngotot|susah diatur/))traits.push('perlu fleksibilitas');
+  if(all.match(/malas|males|tidak suka/))traits.push('perlu motivasi');
+  if(all.match(/teman|sahabat|bareng|bersama/))traits.push('sosial');
+  if(all.match(/keluarga|orang tua|ayah|ibu/))traits.push('family-oriented');
+  if(all.match(/belajar|sekolah|nilai/))traits.push('akademis');
+  if(all.match(/game|main|hp|youtube/))traits.push('perlu kontrol gadget');
+  if(!traits.length)return'Karakteristik cukup netral, perlu observasi langsung lebih lanjut.';
+  return'Terlihat ciri: '+traits.slice(0,4).join(', ')+'. Perlu divalidasi saat magang.';
+}
+
+// ===== FINALIZE & SEND TO GOOGLE =====
+function finalizeReport(nama,data,analysis){
+  data.analysis=analysis;
+  var key='asmg_'+nama.replace(/\s+/g,'_').toLowerCase();
+  localStorage.setItem(key,JSON.stringify(data));
+
+  showLoading('Mengirim hasil ke server...');
+  
+  // Send to Google Apps Script
+  if(GAS_URL !== 'GANTI_DENGAN_URL_DEPLOY_KAMU'){
+    fetch(GAS_URL, {
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(data)
+    }).then(function(){
+      hideLoading();
+      toast('✅ Hasil terkirim! Cek email & spreadsheet.');
+    }).catch(function(err){
+      console.error('GAS error:',err);
+      hideLoading();
+      toast('⚠️ Gagal kirim ke server. Data tersimpan lokal + JSON.');
+    });
+  } else {
+    hideLoading();
+    toast('⚠️ Server belum dikonfigurasi. Data tersimpan lokal.');
+  }
+  
+  // Always download JSON as backup
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;
+  a.download='Assessment_'+nama.replace(/\s+/g,'_')+'_'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  
+  goP(5);
+}
+
+function sendEJS(){} // legacy stub
+
+function buildAdminEmail(nama,data,an){
+  var L=[],abc=data.abc_score||{};
+  L.push('========================================');
+  L.push('LAPORAN DETAIL ASSESSMENT MAGANG 2026');
+  L.push('========================================');
+  L.push('Nama: '+nama);L.push('Email: '+(data.email||'-'));
+  L.push('Tanggal: '+new Date().toLocaleString('id-ID',{timeZone:'Asia/Jakarta'}));
+  L.push('Durasi Total: '+(data.duration||'-'));
+  if(data.phaseTimes){L.push('Waktu per fase: P1='+data.phaseTimes.p1+' | P2='+data.phaseTimes.p2+' | P3='+data.phaseTimes.p3+' | P4='+data.phaseTimes.p4);}
+  L.push('Sumber Analisis: '+(an._source==='ai'?'Claude AI':'Rule-based'));
+  L.push('');
+  L.push('--- ESSAY PERKENALAN ---');
+  L.push('Biodata Lengkap: '+(an.biodata_lengkap?'YA':'TIDAK'));
+  L.push('Karakter (Lingkaran Sosial): '+an.karakter_sosial);
+  L.push('Karakter (Relasi): '+an.karakter_relasi);
+  L.push('Karakter (Keluarga): '+an.karakter_keluarga);
+  L.push('Karakter (Hobi): '+an.karakter_hobi);
+  L.push('Karakter (Sekolah): '+an.karakter_sekolah);
+  L.push('Penilaian (Magang): '+an.penilaian_magang);
+  L.push('');
+  L.push('--- SOAL ABC ---');
+  L.push('Total: '+abc.correct+'/'+abc.total+' ('+abc.pct+'%) - Grade: '+abc.grade);
+  if(abc.cats){var ck=['c1','c2','c3','c4'];for(var i=0;i<ck.length;i++){var c=abc.cats[ck[i]];L.push('  '+c.n+': '+c.c+'/'+c.t+' ('+c.p+'%)');}}
+  L.push('');
+  if(abc.traits){L.push('Detail Trait:');var tks=Object.keys(abc.traits);for(var i=0;i<tks.length;i++){var tr=abc.traits[tks[i]];L.push('  '+tr.l+': '+tr.s+'/'+tr.t+' ('+tr.p+'%)');}}
+  L.push('Kekuatan: '+(abc.strong&&abc.strong.length?abc.strong.join(', '):'Belum menonjol'));
+  L.push('Kelemahan: '+(abc.weak&&abc.weak.length?abc.weak.join(', '):'Tidak signifikan'));
+  L.push('');
+  L.push('--- ESSAY TUGAS ---');
+  L.push('Cara Menyelesaikan Masalah: '+an.nilai_essay_masalah+'/100 — '+an.essay_masalah);
+  L.push('Cara Menghadapi Tekanan: '+an.nilai_essay_tekanan+'/100 — '+an.essay_tekanan);
+  L.push('Inisiatif: '+an.nilai_essay_inisiatif+'/100 — '+an.essay_inisiatif);
+  L.push('Komunikasi: '+an.nilai_essay_komunikasi+'/100 — '+an.essay_komunikasi);
+  L.push('Komitmen & Motivasi: '+an.nilai_essay_komitmen+'/100 — '+an.essay_komitmen);
+  L.push('Skill: '+an.nilai_essay_skill+'/100 — '+an.essay_skill);
+  L.push('');
+  L.push('--- HASIL KESELURUHAN ---');
+  L.push('Kesimpulan: '+an.kesimpulan);
+  L.push('Potensi: '+an.potensi);
+  L.push('Rekomendasi: '+an.rekomendasi);
+  L.push('');
+  L.push('File JSON lengkap (semua jawaban) tersedia sebagai download terpisah.');
+  return L.join('\n');
+}
+
+function buildStudentEmail(nama,data,an){
+  var L=[],abc=data.abc_score||{};
+  L.push('Assalamualaikum '+nama+',');
+  L.push('');
+  L.push('Berikut ringkasan nilai assessment magang kamu:');
+  L.push('');
+  L.push('SOAL ABC: '+abc.pct+'% ('+abc.grade+')');
+  if(abc.cats){var ck=['c1','c2','c3','c4'];for(var i=0;i<ck.length;i++){var c=abc.cats[ck[i]];L.push('  - '+c.n+': '+c.p+'%');}}
+  L.push('');
+  L.push('ESSAY TUGAS:');
+  L.push('  - Menyelesaikan Masalah: '+an.nilai_essay_masalah+'/100');
+  L.push('  - Menghadapi Tekanan: '+an.nilai_essay_tekanan+'/100');
+  L.push('  - Inisiatif: '+an.nilai_essay_inisiatif+'/100');
+  L.push('  - Komunikasi: '+an.nilai_essay_komunikasi+'/100');
+  L.push('  - Komitmen & Motivasi: '+an.nilai_essay_komitmen+'/100');
+  L.push('  - Skill: '+an.nilai_essay_skill+'/100');
+  L.push('');
+  L.push('Durasi Pengerjaan: '+(data.duration||'-'));
+  L.push('');
+    return L.join('\n');
+}
+</script>
+</body>
+</html>
